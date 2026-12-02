@@ -7,8 +7,6 @@ detail_retention_days = 30
 
 [jira]
 enabled = true
-base_url = "https://proactionws.ent.cgi.com/jira"
-jql = "assignee = currentUser() AND resolution = Unresolved"
 team = "Work"
 comments = true
 initial_comments = 10
@@ -16,7 +14,20 @@ source_label = ""
 intake_state = ""
 max_creates = 50
 
+[[jira.sources]]
+name = "CGI"
+base_url = "https://proactionws.ent.cgi.com/jira"
+email = ""
+jql = "assignee = currentUser() AND resolution = Unresolved"
+
+[[jira.sources]]
+name = "ES"
+base_url = "https://electricitestrasbourg.atlassian.net"
+email = "arhun.saday-ext@es.fr"
+jql = "assignee = currentUser() AND resolution = Unresolved"
+
 [jira.project_map]
+DSOES = "ÉS"
 OPCOATLAS = "Numéric Emploi"
 PARCUS = "Parcus"
 
@@ -31,6 +42,7 @@ due_date = false
 enabled = true
 source = "apple"
 keep_google_titles = true
+keep_google_deletions = true
 outlook_calendar_id = 106
 past_days = 1
 future_days = 90
@@ -39,21 +51,22 @@ exclude_summaries = [
     "Jour férié",
     "En congé",
     "Travail sur ÉS",
+    "skip",
 ]
 weekday_only_summaries = []
 delete_min = 5
 delete_ratio = 0.25
 
 [[calendar.sources]]
-name = "ES"
 apple_calendar = "B1DFDA68-5AD1-49D7-977B-6A7DF3085533"
 google_calendar_id = "8b53797b21877a23eecb0bf49485880581c9122a88d2dc935cfbf03a74031537@group.calendar.google.com"
+name = "ES"
 tentative = true
 
 [[calendar.sources]]
-name = "CGI"
 apple_calendar = "7CCD1EA1-AAAC-485E-A930-B75C7639CF45"
 google_calendar_id = "47b6fd43cc52896124cde806f76df4fd7ce1d045297dcb3e30bfdb149724f4cf@group.calendar.google.com"
+name = "CGI"
 tentative = false
 
 [schedules.jira]
@@ -71,7 +84,7 @@ weekdays = [
 
 [schedules.calendar]
 enabled = true
-minutes = 60
+minutes = 30
 start_hour = 8
 end_hour = 18
 weekdays = [
