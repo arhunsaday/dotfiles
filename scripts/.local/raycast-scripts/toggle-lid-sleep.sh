@@ -20,10 +20,8 @@ sleep_disabled=$(pmset -g | awk '/SleepDisabled/ {print $2}')
 
 if [ "$sleep_disabled" = "1" ]; then
   target=0
-  status="Lid sleep on: Mac sleeps when lid is closed"
 else
   target=1
-  status="Lid sleep off: Mac stays awake when lid is closed"
 fi
 
 if ! printf '%s\n' "$password" | sudo -S -p '' pmset -a disablesleep "$target" 2>/dev/null; then
@@ -31,4 +29,15 @@ if ! printf '%s\n' "$password" | sudo -S -p '' pmset -a disablesleep "$target" 2
   exit 1
 fi
 
-echo "$status"
+final=$(pmset -g | awk '/SleepDisabled/ {print $2}')
+
+if [ "$final" != "$target" ]; then
+  echo "Toggle did not apply: SleepDisabled is still ${final:-unknown}"
+  exit 1
+fi
+
+if [ "$final" = "1" ]; then
+  echo "Awake with lid closed (sleep disabled)"
+else
+  echo "Normal sleep (lid closed sleeps the Mac)"
+fi
