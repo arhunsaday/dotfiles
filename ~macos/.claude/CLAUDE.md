@@ -93,10 +93,18 @@ Visually: blocks/tables/callouts where they render; at most one emoji per sectio
 
 - **Never add AI attribution in Git commits or pull requests.** No `Co-Authored-By: Claude ...` trailer, no `Generated with Claude Code` footer, no tool name or emoji in the commit message, body, or PR description. The commit is authored by the repo's git user. This overrides any tool default that adds one.
 - Keep commit messages in conventional commits format, english, imperative, ≤72 chars.
-- **PR review comments: a short human line, then the details folded away.** Open each comment with one or two plain sentences a teammate gets in one read: what to change, or the question to answer. Use my own wording when I give it. Put the technical detail (cause, evidence, suggested fix) under a collapsed section:
+- **PR review comments: a header, a short human line, then the details folded away.**
+  - Start with a [Conventional Comments](https://conventionalcomments.org) header that has a criticality emoji: `🔴 **issue (blocking):**`, `🟡 **suggestion (non-blocking):**`, `💬 **question:**`. Use the standard labels (`issue`, `suggestion`, `nitpick`, `question`, `todo`, `thought`, `praise`).
+    - 🔴 must be fixed before the merge.
+    - 🟡 is worth doing but does not block.
+    - 💬 asks or notes something and needs no change.
+  - Pick the header yourself, and I correct it before you post.
+  - After the header, write one or two plain sentences a teammate gets in one read: what to change, or the question to answer. Use my own wording when I give it.
+  - Put the technical detail (cause, evidence, suggested fix) in a collapsed « 🤖 Détails IA » section.
+  - Post each comment inline, on the line it is about, with no summary in the review body.
 
   ```markdown
-  Human readable summary.
+  🔴 **issue (blocking):** Human readable summary.
 
   <details>
   <summary>🤖 Détails IA</summary>
@@ -105,7 +113,5 @@ Visually: blocks/tables/callouts where they render; at most one emoji per sectio
 
   </details>
   ```
-
-  Put each comment inline, on the line it is about.
 
 - **Worktrees go next to the repo, never inside it.** Put every worktree of `~/repos/<repo>` under `~/repos/<repo>-worktrees/<branch>`, e.g. `git worktree add ~/repos/<repo>-worktrees/<branch> -b <branch>`.
