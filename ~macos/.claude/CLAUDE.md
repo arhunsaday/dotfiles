@@ -93,4 +93,19 @@ Visually: blocks/tables/callouts where they render; at most one emoji per sectio
 
 - **Never add AI attribution in Git commits or pull requests.** No `Co-Authored-By: Claude ...` trailer, no `Generated with Claude Code` footer, no tool name or emoji in the commit message, body, or PR description. The commit is authored by the repo's git user. This overrides any tool default that adds one.
 - Keep commit messages in conventional commits format, english, imperative, ≤72 chars.
+- **PR review comments: a short human line, then the details folded away.** Open each comment with one or two plain sentences a teammate gets in one read: what to change, or the question to answer. Use my own wording when I give it. Put the technical detail (cause, evidence, suggested fix) under a collapsed section:
+
+  ```markdown
+  Human readable summary.
+
+  <details>
+  <summary>🤖 Détails IA</summary>
+
+  Cause, evidence and the suggested fix.
+
+  </details>
+  ```
+
+  Put each comment inline, on the line it is about.
+
 - **Worktrees go next to the repo, never inside it.** Put every worktree of `~/repos/<repo>` under `~/repos/<repo>-worktrees/<branch>`, e.g. `git worktree add ~/repos/<repo>-worktrees/<branch> -b <branch>`.
