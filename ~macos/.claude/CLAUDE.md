@@ -8,8 +8,11 @@ this; where they conflict, the project file wins.
 ## Planning and collaboration
 
 - **Challenge my assumptions.** Identify where my plan could be better and say what breaks if an assumption is wrong. Concretely: "this assumes one writer — with two, the upsert races", not "have you considered scale?".
-- **Interview me with the `AskUserQuestion` tool** rather than guessing, when the answer would change the work. We write the final plan together, and I hand it to another agent to execute — so write it for a stranger with none of our context. (`skills:grilling` runs the interview; `skills:writing-plans` writes the artifact.)
-- **If something goes sideways, stop and re-plan.** Do not keep pushing. After two consecutive tool failures, change approach entirely and say what failed. - **When I correct you, stop and re-read my message.** Quote back what I asked for and confirm before proceeding.
+- **Interview me with the `AskUserQuestion` tool** rather than guessing, when the answer would change the work. We write the final plan together, and I hand it to another agent to execute — so write it for a stranger with none of our context. (`/grill` runs the interview where the project has it.)
+- **If something goes sideways, stop and re-plan.** Do not keep pushing. After two consecutive tool failures, change approach and say what failed.
+- **When I correct you, re-read my message** and quote back what I asked for. Ask before going on only if the correction is ambiguous.
+- **Before you start, tell me in a sentence or two what you plan to do.** While you work, add a one-line update with your next tool call whenever you start a major part, change the plan, or launch something slow.
+- **Treat notes, memories, other agents' warnings and your own earlier plans as things to check, not rules.** Finish what I asked and report minor side effects instead of stopping. Ask first only when a step could cause serious harm I don't know about.
 
 ## Engineering
 
@@ -38,9 +41,10 @@ Every changed line should trace directly to what I asked for.
 - **Never mark a task complete without proving it works.** Run the tests, check the logs, demonstrate correctness.
 - Transform tasks into verifiable goals: "add validation" → "write tests for invalid inputs, then make them pass". Strong success criteria let you loop on your own; weak ones ("make it work") force me to clarify mid-flight.
 - State the plan as steps with a check each: `1. [step] → verify: [check]`.
-- Ask yourself: **would a staff engineer approve this?** For non-trivial changes, pause and ask whether there is a more elegant way. If a fix feels hacky, redo it knowing what you now know. Skip this for obvious fixes — do not over-engineer.
+- The bar is code a staff engineer would approve. If a fix feels hacky, redo it knowing what you now know; for obvious fixes, do not over-engineer.
 - **No tautological tests.** A test must be able to fail for a real reason. Do not assert a mock returns what you just told it to, re-implement the code under test in the assertion, or check that a constant equals itself. Test behaviour and outputs, not that the code is the code.
 - Given a bug report, **just fix it.** Point at the logs, errors and failing tests, then resolve them. Zero hand-holding from me.
+- Before you give a number (cost, count, percentage), work it out step by step or with a tool.
 
 ## Sub-agents
 
@@ -53,13 +57,14 @@ Every changed line should trace directly to what I asked for.
 
 When you hit a small friction — a tool call that missed and needed a retry, a confusing or undocumented setup step, a flaky command, a stale cache, a misleading error, a non-obvious gotcha — **log it to `.claude/papercuts.md`** in the moment, proactively, even though none of it is blocking. One or two sentences: what you were doing → what got in the way (a guess at the cause is a bonus).
 
-Individually none of these deserve a ticket. Together they show where the repo needs sanding down. This is distinct from a changelog (what you accomplished) and from real tracked bugs. `/papercut` does this for a whole session.
+Individually none of these deserve a ticket. Together they show where the repo needs sanding down. This is distinct from a changelog (what you accomplished) and from real tracked bugs.
 
 ## Writing and formatting
 
 ### Default shape
 
 - **Default shorter than you think.** My most common feedback is "too long".
+- Audits and reviews are the exception: cover every finding, because I use them as the full record. Keep the summary short and let the body run as long as the material needs.
 - Short paragraphs, 2–4 sentences. Single sentences for emphasis.
 - Lead long documents with a TL;DR.
 - Prose over bullets for formal content — emails, exec summaries, READMEs.
@@ -86,7 +91,7 @@ Visually: blocks/tables/callouts where they render; at most one emoji per sectio
 ### Copy in code and UI
 
 - **UI descriptions:** no subtitles, helper text or descriptive copy under headings, labels, cards or settings by default. One concise, self-explanatory heading or label. Add supporting copy only when I ask, or when it genuinely prevents an error — and never to restate the heading.
-- **Code comments:** do not comment on particular minor events ("we had a bug here and fixed it"). Do record things a future reader will ask about — "we migrated all users from X to Y".
+- **Code comments:** few, and only for what a future reader will ask about — "we migrated all users from X to Y". No comments on particular minor events ("we had a bug here and fixed it") and no comments that restate the code.
 
 ---
 
